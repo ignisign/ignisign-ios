@@ -47,9 +47,8 @@ Retrieving contracts:
 This SDK implements several security measures to protect sensitive data:
 
 ### App Transport Security (ATS)
-- **HTTPS enforced by default**: All network connections must use HTTPS with strong TLS
-- **Localhost exception only**: The example app includes an ATS exception only for `localhost` to enable local development
-- **⚠️ Production apps**: Remove localhost exception and ensure all endpoints use HTTPS
+- **Example app only**: `Example/ignisign-ios/Info.plist` allows insecure HTTP for `localhost` and does not set `NSAllowsArbitraryLoads`. This SDK does not ship that plist.
+- **Sign URL**: use `https`. ATS is configured by the host app's Info.plist, not by this SDK.
 
 ### WebView Security
 - **Bridge origin validation**: postMessage events are only relayed from `https://*.ignisign.io` origins (and the origin of a custom `ignisignClientSignUrl`, port included); the native handler additionally requires the message to come from the main frame on one of those origins
@@ -63,22 +62,9 @@ This SDK implements several security measures to protect sensitive data:
 - **⚠️ Development**: Only enable debug logging during development, never in production builds
 
 ### Token Handling
-- **Short-lived tokens**: Session tokens are designed to be ephemeral and request-specific
+- **Signer secret**: The signer secret is returned once and must be stored securely by the integrator.
+- **Sign URL**: `getUrlSessionLink` places the session token and the signer secret in the query string.
 - **HTTPS required**: use an `https` sign URL; ATS is configured by your app's Info.plist, not by this SDK
-- **⚠️ Storage**: Never store authentication tokens in UserDefaults. Use iOS Keychain for persistent credential storage
-
-### Implementation Checklist for Integrators
-
-When integrating this SDK in your app:
-
-- [ ] Ensure your Info.plist does NOT include `NSAllowsArbitraryLoads` set to `true`
-- [ ] Only add ATS exceptions for specific domains that absolutely require them
-- [ ] Never hardcode API keys or secrets in your app
-- [ ] Store sensitive credentials in iOS Keychain, not UserDefaults
-- [ ] Implement certificate pinning for high-security applications
-- [ ] Disable debug logging in production builds
-- [ ] Review and test your ATS configuration with `nscurl --ats-diagnostics <your-url>`
-- [ ] Consider implementing additional authentication layers (biometrics, etc.)
 
 ### Reporting Security Issues
 

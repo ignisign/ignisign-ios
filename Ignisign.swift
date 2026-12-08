@@ -306,9 +306,9 @@ public class Ignisign: WKWebView, WKScriptMessageHandler, WKNavigationDelegate {
         }
     }
     
-    // SECURITY NOTE: This method constructs a URL with authentication tokens in query parameters.
-    // While not ideal, these are short-lived session tokens required by the Ignisign web interface.
-    // HTTPS is enforced via App Transport Security to protect tokens in transit.
+    // SECURITY NOTE: This method constructs a URL with the session token and the signer secret in query parameters.
+    // The signer secret is returned once and must be stored securely by the integrator.
+    // Use an https sign URL. App Transport Security is the host app's Info.plist, not this SDK.
     // Future improvement: Consider using POST with form data or fragment-based authentication.
     func getUrlSessionLink(signatureRequestId: String, signerId: String, signatureSessionToken: String, signerAuthSecret: String, displayOptions: IgnisignJSSignatureSessionsDisplayOptions) -> String {
             let baseUrl = ignisignClientSignUrl ?? ignisignClientSignUrlDefault
